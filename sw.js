@@ -9,7 +9,7 @@
  *  - 같은 출처(seyeonac4-cell.github.io)의 다른 경로(/pokemon-quest/ 등)는 절대
  *    가로채지 않는다.
  */
-const CACHE_NAME = 'daily-korean-shell-v4';
+const CACHE_NAME = 'daily-korean-shell-v5';
 
 /* 오프라인에서도 '앱이 열리게' 하는 최소 껍데기 — 전부 상대경로(sw.js 위치 기준) */
 const SHELL_FILES = [
@@ -20,6 +20,8 @@ const SHELL_FILES = [
   './study-key.js',
   './pwa-install.js',
   './manifest.json',
+  './favicon.ico',
+  './assets/daily-korean/hanji-han.png',
   './assets/daily-korean/dk-icon-180.png',
   './assets/daily-korean/dk-icon-192.png',
   './assets/daily-korean/dk-icon-512.png',
