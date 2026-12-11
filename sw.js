@@ -1,4 +1,4 @@
-/* 📖 매일국어 전용 서비스 워커
+/* 📜 매일국어 전용 서비스 워커
  * 범위(scope): /daily-korean/  — 2026-12-12 독립 앱 배포
  *
  * 원칙
@@ -9,7 +9,7 @@
  *  - 같은 출처(seyeonac4-cell.github.io)의 다른 경로(/pokemon-quest/ 등)는 절대
  *    가로채지 않는다.
  */
-const CACHE_NAME = 'daily-korean-shell-v1';
+const CACHE_NAME = 'daily-korean-shell-v2';
 
 /* 오프라인에서도 '앱이 열리게' 하는 최소 껍데기 — 전부 상대경로(sw.js 위치 기준) */
 const SHELL_FILES = [
@@ -23,7 +23,80 @@ const SHELL_FILES = [
   './assets/daily-korean/dk-icon-180.png',
   './assets/daily-korean/dk-icon-192.png',
   './assets/daily-korean/dk-icon-512.png',
-  './assets/daily-korean/dk-icon-512-maskable.png'
+  './assets/daily-korean/dk-icon-512-maskable.png',
+  /* 낱말 삽화 72장 (256×256 webp, 약 1MB) */
+  './assets/daily-korean/art/h01-1.webp',
+  './assets/daily-korean/art/h01-2.webp',
+  './assets/daily-korean/art/h01-3.webp',
+  './assets/daily-korean/art/h02-1.webp',
+  './assets/daily-korean/art/h02-2.webp',
+  './assets/daily-korean/art/h02-3.webp',
+  './assets/daily-korean/art/h03-1.webp',
+  './assets/daily-korean/art/h03-2.webp',
+  './assets/daily-korean/art/h03-3.webp',
+  './assets/daily-korean/art/h04-1.webp',
+  './assets/daily-korean/art/h04-2.webp',
+  './assets/daily-korean/art/h04-3.webp',
+  './assets/daily-korean/art/h05-1.webp',
+  './assets/daily-korean/art/h05-2.webp',
+  './assets/daily-korean/art/h05-3.webp',
+  './assets/daily-korean/art/h06-1.webp',
+  './assets/daily-korean/art/h06-2.webp',
+  './assets/daily-korean/art/h06-3.webp',
+  './assets/daily-korean/art/h07-1.webp',
+  './assets/daily-korean/art/h07-2.webp',
+  './assets/daily-korean/art/h07-3.webp',
+  './assets/daily-korean/art/h08-1.webp',
+  './assets/daily-korean/art/h08-2.webp',
+  './assets/daily-korean/art/h08-3.webp',
+  './assets/daily-korean/art/y01-1.webp',
+  './assets/daily-korean/art/y01-2.webp',
+  './assets/daily-korean/art/y01-3.webp',
+  './assets/daily-korean/art/y01-4.webp',
+  './assets/daily-korean/art/y02-1.webp',
+  './assets/daily-korean/art/y02-2.webp',
+  './assets/daily-korean/art/y02-3.webp',
+  './assets/daily-korean/art/y02-4.webp',
+  './assets/daily-korean/art/y03-1.webp',
+  './assets/daily-korean/art/y03-2.webp',
+  './assets/daily-korean/art/y03-3.webp',
+  './assets/daily-korean/art/y03-4.webp',
+  './assets/daily-korean/art/y04-1.webp',
+  './assets/daily-korean/art/y04-2.webp',
+  './assets/daily-korean/art/y04-3.webp',
+  './assets/daily-korean/art/y04-4.webp',
+  './assets/daily-korean/art/y05-1.webp',
+  './assets/daily-korean/art/y05-2.webp',
+  './assets/daily-korean/art/y05-3.webp',
+  './assets/daily-korean/art/y05-4.webp',
+  './assets/daily-korean/art/y06-1.webp',
+  './assets/daily-korean/art/y06-2.webp',
+  './assets/daily-korean/art/y06-3.webp',
+  './assets/daily-korean/art/y06-4.webp',
+  './assets/daily-korean/art/y07-1.webp',
+  './assets/daily-korean/art/y07-2.webp',
+  './assets/daily-korean/art/y07-3.webp',
+  './assets/daily-korean/art/y07-4.webp',
+  './assets/daily-korean/art/y08-1.webp',
+  './assets/daily-korean/art/y08-2.webp',
+  './assets/daily-korean/art/y08-3.webp',
+  './assets/daily-korean/art/y08-4.webp',
+  './assets/daily-korean/art/y09-1.webp',
+  './assets/daily-korean/art/y09-2.webp',
+  './assets/daily-korean/art/y09-3.webp',
+  './assets/daily-korean/art/y09-4.webp',
+  './assets/daily-korean/art/y10-1.webp',
+  './assets/daily-korean/art/y10-2.webp',
+  './assets/daily-korean/art/y10-3.webp',
+  './assets/daily-korean/art/y10-4.webp',
+  './assets/daily-korean/art/y11-1.webp',
+  './assets/daily-korean/art/y11-2.webp',
+  './assets/daily-korean/art/y11-3.webp',
+  './assets/daily-korean/art/y11-4.webp',
+  './assets/daily-korean/art/y12-1.webp',
+  './assets/daily-korean/art/y12-2.webp',
+  './assets/daily-korean/art/y12-3.webp',
+  './assets/daily-korean/art/y12-4.webp'
 ];
 
 const BASE = new URL('./', self.location).pathname;            // '/daily-korean/'
