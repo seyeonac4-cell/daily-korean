@@ -668,6 +668,17 @@ body.fs3{--passage:28px}
     var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
     return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
   }
+  /* 🚨 2026-12-19 — 웁스튜브 일일 제한 보너스(+10분): 오늘 매일국어를 끝냈어요 (윤진)
+     family-lim-7660/oopsBonus/{오늘}/korean  ← oops-limit.js 가 읽는다 */
+  function pushOopsBonusKorean() {
+    try {
+      if (navigator.onLine === false || typeof fetch !== 'function') return;
+      fetch('https://pokemon-quest-lim-default-rtdb.asia-southeast1.firebasedatabase.app/family-lim-7660/oopsBonus/' + today() + '/korean.json', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kid: 'yunjin', by: 'daily-korean', at: Date.now() }), cache: 'no-store'
+      }).catch(function () {});
+    } catch (e) {}
+  }
   function touchStreak() {
     var t = today();
     if (DB.streak.last === t) return;
@@ -1384,6 +1395,7 @@ body.fs3{--passage:28px}
       var all = xcount(kid) >= 3;
       if (all) st.star = true;
       xsave(); xpush(kid);
+      if (all && kid === 'yunjin') pushOopsBonusKorean();   /* 낱말 트리 별까지 → 웁스튜브 +10분 */
       if (all) { XS.celebrate = true; xChime(true); } else xChime(false);
       xRender();
       toast(all ? '별까지 켰어요! 🎉' : '정답! ' + w.mean + ' 전구를 켰어요');
@@ -1870,6 +1882,7 @@ body.fs3{--passage:28px}
       st.star = 1; save();
       toast('🌟 황금별을 얻었어요! ' + d.title);
       try { if (window.StudyKey && window.StudyKey.stageClear) window.StudyKey.stageClear(track().kid); } catch (e) {}
+      if (track().kid === 'yunjin') pushOopsBonusKorean();   /* 오늘 매일국어 완료 → 웁스튜브 +10분 */
     }
   }
 

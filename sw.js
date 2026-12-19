@@ -9,7 +9,7 @@
  *  - 같은 출처(seyeonac4-cell.github.io)의 다른 경로(/pokemon-quest/ 등)는 절대
  *    가로채지 않는다.
  */
-const CACHE_NAME = 'daily-korean-shell-v9';   /* v9: 2026-12-19 👀 엄마 라이브 보기 송신(live-watch.js) 추가 */
+const CACHE_NAME = 'daily-korean-shell-v10';   /* v10: 2026-12-19 매일국어 완료 시 웁스튜브 보너스 +10분(oopsBonus/korean) 기록 */
 
 /* 오프라인에서도 '앱이 열리게' 하는 최소 껍데기 — 전부 상대경로(sw.js 위치 기준) */
 const SHELL_FILES = [
